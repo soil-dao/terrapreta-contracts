@@ -29,6 +29,8 @@ contract Stewards is ERC721, AccessControl, Pausable {
     error NotTokenOwner(address caller, uint256 tokenId);
     /// @dev Only admin can perform this action
     error OnlyAdmin(address caller);
+    /// @dev Zero address not allowed
+    error ZeroAddress();
 
     // Membership state
     mapping(address => bool) private active;
@@ -142,24 +144,49 @@ contract Stewards is ERC721, AccessControl, Pausable {
     }
 
     // ========== Role Helpers ==========
-    /// @notice Grant admin role to an address
-    /// @param a Address to grant admin
-    /// @notice Grant admin role to an address
-    /// @param a Address to grant admin
-    function grantStewardAdmin(address a) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        _grantRole(STEWARD_ADMIN, a);
-        emit AdminGranted(a, msg.sender);
+    /// @notice Grant STEWARD_ADMIN role to an address
+    /// @param account Address to grant STEWARD_ADMIN role
+    function grantStewardAdmin(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (account == address(0)) revert ZeroAddress();
+        _grantRole(STEWARD_ADMIN, account);
+        emit AdminGranted(account, msg.sender);
     }
 
-    /// @notice Revoke admin role from an address
-    /// @param a Address to revoke admin
-    function revokeStewardAdmin(address a) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        _revokeRole(STEWARD_ADMIN, a);
-        emit AdminRevoked(a, msg.sender);
+    /// @notice Revoke STEWARD_ADMIN role from an address
+    /// @param account Address to revoke STEWARD_ADMIN role
+    function revokeStewardAdmin(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _revokeRole(STEWARD_ADMIN, account);
+        emit AdminRevoked(account, msg.sender);
     }
-    // ========== Events for Admin Role Changes ==========
+
+    /// @notice Grant PAUSER role to an address
+    /// @param account Address to grant PAUSER role
+    function grantPauser(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (account == address(0)) revert ZeroAddress();
+        _grantRole(PAUSER, account);
+    }
+
+    /// @notice Revoke PAUSER role from an address
+    /// @param account Address to revoke PAUSER role
+    function revokePauser(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _revokeRole(PAUSER, account);
+    }
+
+    /// @notice Transfer DEFAULT_ADMIN_ROLE from caller to a new admin
+    /// @dev Grants DEFAULT_ADMIN_ROLE to `newAdmin` then revokes it from caller in the same tx
+    /// @param newAdmin Address to transfer admin role to
+    function transferAdmin(address newAdmin) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (newAdmin == address(0)) revert ZeroAddress();
+        address previous = msg.sender;
+        _grantRole(DEFAULT_ADMIN_ROLE, newAdmin);
+        _revokeRole(DEFAULT_ADMIN_ROLE, previous);
+        emit AdminTransferred(previous, newAdmin);
+    }
+
+    // ========== Events for Role Changes ==========
     event AdminGranted(address indexed newAdmin, address indexed by);
     event AdminRevoked(address indexed oldAdmin, address indexed by);
+    event AdminTransferred(address indexed previousAdmin, address indexed newAdmin);
 
     // ========== ERC721Enumerable Overrides ==========
     function supportsInterface(bytes4 interfaceId)

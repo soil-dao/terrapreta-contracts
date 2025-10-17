@@ -1,0 +1,27 @@
+{
+  "network": "arbitrum",
+  "deployer": "0x4B436FC151bb905020D10fF181C2d228b6d42548",
+  "timestamp": "2025-10-17T02:35:16.792Z",
+  "contracts": {
+    "stewards": {
+      "address": "0x7E52905A26a7a1B17608632AD22F16e011aC3B9a",
+      "constructorArgs": [
+        "https://api.soildao.org/stewards/"
+      ],
+      "txHash": "0x87d58aa8b4496d659dbda587b3f1ed38ff79dbc5125fb671fd002950659d231b"
+    },
+    "terraPreta": {
+      "address": "0xeEcE61B18708CeA35f7D10c2ceB04A932F20c95B",
+      "constructorArgs": [
+        "TerraPreta",
+        "TP",
+        "0x4B436FC151bb905020D10fF181C2d228b6d42548",
+        "0x7E52905A26a7a1B17608632AD22F16e011aC3B9a"
+      ],
+      "txHash": "0x482c635e9477793bf18d8a1aee17e03ec1ffeafc4e5405770be71a580d32f733"
+    }
+  },
+  "transactions": {
+    "roleSetup": []
+  }
+}

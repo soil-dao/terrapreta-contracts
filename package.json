@@ -7,10 +7,18 @@
     "compile": "hardhat compile",
     "clean": "hardhat clean",
     "clean:compile": "hardhat clean && hardhat compile",
-    "deploy": "node scripts/deploy.js",
+    "deploy": "hardhat run scripts/deploy.js",
+    "deploy:local": "hardhat run scripts/deploy-local.js --network localhost",
+    "deploy:testnet": "hardhat run scripts/deploy-testnet.js --network sepolia",
+    "deploy:mainnet": "hardhat run scripts/deploy-mainnet.js --network mainnet",
+    "verify": "hardhat run scripts/verify-deployment.js",
+    "verify:sepolia": "hardhat run scripts/verify-deployment.js --network sepolia",
+    "verify:mainnet": "hardhat run scripts/verify-deployment.js --network mainnet",
     "test": "hardhat test",
     "test:ci": "hardhat test --no-compile",
-    "coverage": "npx hardhat coverage"
+    "coverage": "npx hardhat coverage",
+    "node": "hardhat node",
+    "console": "hardhat console"
   },
   "dependencies": {
     "ethers": "^6.7.0"
@@ -30,6 +38,7 @@
     "@types/chai": "^4.3.20",
     "@types/mocha": "^10.0.10",
     "chai": "^4.3.8",
+    "dotenv": "^17.2.3",
     "hardhat": "^2.22.0",
     "hardhat-gas-reporter": "^2.3.0",
     "mocha": "^10.2.0",

@@ -1,0 +1,49 @@
+{
+  "stewards": {
+    "name": "StewardRegistry",
+    "symbol": "STEWARD",
+    "baseURI": "https://api.soildao.org/stewards/"
+  },
+  "terraPreta": {
+    "name": "TerraPreta",
+    "symbol": "TP"
+  },
+  "roles": {
+    "admin": null,
+    "stewardAdmin": null,
+    "minterBurner": null,
+    "transferAgent": null,
+    "pauser": null,
+    "registryAdmin": null
+  },
+  "networks": {
+    "localhost": {
+      "stewards": {
+        "baseURI": "http://localhost:3000/api/stewards/"
+      },
+      "setupTestData": true
+    },
+    "sepolia": {
+      "stewards": {
+        "baseURI": "https://sepolia-api.soildao.org/stewards/"
+      },
+      "roles": {
+        "admin": "0x0000000000000000000000000000000000000000",
+        "stewardAdmin": "0x0000000000000000000000000000000000000000"
+      }
+    },
+    "mainnet": {
+      "stewards": {
+        "baseURI": "https://api.soildao.org/stewards/"
+      },
+      "roles": {
+        "admin": "0x0000000000000000000000000000000000000000",
+        "stewardAdmin": "0x0000000000000000000000000000000000000000",
+        "minterBurner": "0x0000000000000000000000000000000000000000",
+        "transferAgent": "0x0000000000000000000000000000000000000000",
+        "pauser": "0x0000000000000000000000000000000000000000",
+        "registryAdmin": "0x0000000000000000000000000000000000000000"
+      }
+    }
+  }
+}

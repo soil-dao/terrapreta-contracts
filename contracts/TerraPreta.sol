@@ -45,6 +45,7 @@ contract TerraPreta is
     event RequireAgentApprovalSet(bool enabled);
     event TransferApproved(bytes32 indexed hash, address indexed by);
     event BlocklistUpdated(address indexed account, bool blocked);
+    event AdminTransferred(address indexed previousAdmin, address indexed newAdmin);
 
     // ======================
     // Errors
@@ -114,6 +115,63 @@ contract TerraPreta is
     function approveTransfer(bytes32 hash) external onlyRole(TRANSFER_AGENT) {
         approved[hash] = true;
         emit TransferApproved(hash, msg.sender);
+    }
+
+    // ======================
+    // Role management helpers
+    // ======================
+    /// @notice Grant MINTER_BURNER role to an address
+    function grantMinterBurner(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (account == address(0)) revert ZeroAddress();
+        _grantRole(MINTER_BURNER, account);
+    }
+
+    /// @notice Revoke MINTER_BURNER role from an address
+    function revokeMinterBurner(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _revokeRole(MINTER_BURNER, account);
+    }
+
+    /// @notice Grant TRANSFER_AGENT role to an address
+    function grantTransferAgent(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (account == address(0)) revert ZeroAddress();
+        _grantRole(TRANSFER_AGENT, account);
+    }
+
+    /// @notice Revoke TRANSFER_AGENT role from an address
+    function revokeTransferAgent(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _revokeRole(TRANSFER_AGENT, account);
+    }
+
+    /// @notice Grant PAUSER role to an address
+    function grantPauser(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (account == address(0)) revert ZeroAddress();
+        _grantRole(PAUSER, account);
+    }
+
+    /// @notice Revoke PAUSER role from an address
+    function revokePauser(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _revokeRole(PAUSER, account);
+    }
+
+    /// @notice Grant REGISTRY_ADMIN role to an address
+    function grantRegistryAdmin(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (account == address(0)) revert ZeroAddress();
+        _grantRole(REGISTRY_ADMIN, account);
+    }
+
+    /// @notice Revoke REGISTRY_ADMIN role from an address
+    function revokeRegistryAdmin(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _revokeRole(REGISTRY_ADMIN, account);
+    }
+
+    /// @notice Transfer DEFAULT_ADMIN_ROLE from caller to a new admin
+    /// @dev Grants DEFAULT_ADMIN_ROLE to `newAdmin` then revokes it from caller in the same tx
+    function transferAdmin(address newAdmin) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (newAdmin == address(0)) revert ZeroAddress();
+        address previous = msg.sender;
+        _grantRole(DEFAULT_ADMIN_ROLE, newAdmin);
+        _revokeRole(DEFAULT_ADMIN_ROLE, previous);
+        emit AdminTransferred(previous, newAdmin);
     }
 
     // ======================
